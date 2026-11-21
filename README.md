@@ -42,3 +42,4 @@ Il saura ainsi comment le projet est organisé.
 Modèle fourni avec l'ebook Créer son site web avec l'IA — istumo
 # site-vitrine-modele
 # istumo-siteweb
+# istumo-siteweb
