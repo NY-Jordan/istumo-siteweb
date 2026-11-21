@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { seo, siteUrl } from "@/lib/infos";
+import { apercuAmis, seo, siteUrl } from "@/lib/infos";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -26,6 +26,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: seo.title,
   description: seo.description,
+  // Pendant l'aperçu entre amis, la page n'apparaît pas dans Google.
+  robots: apercuAmis ? { index: false, follow: false } : undefined,
   openGraph: {
     title: seo.title,
     description: seo.description,

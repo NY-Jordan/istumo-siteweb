@@ -1,13 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
-import { auteur, email, liens, produit, temoignages } from "@/lib/infos";
+import { apercuAmis, auteur, email, liens, produit, temoignages } from "@/lib/infos";
 
 export default function Home() {
   // Vrai si la photo a été déposée dans public/images/
   const photoExiste = fs.existsSync(path.join(process.cwd(), "public", auteur.photo));
-  // Les avis fictifs (exemple: true) ne sont jamais affichés sur le site en ligne.
-  const avis = temoignages.filter((t) => !t.exemple || process.env.NODE_ENV !== "production");
+  // Les avis fictifs (exemple: true) ne s'affichent que pendant l'aperçu entre amis.
+  const avis = temoignages.filter((t) => !t.exemple || apercuAmis);
 
   return (
     <main className="mx-auto flex h-dvh w-full max-w-[440px] flex-col items-center justify-center px-5 text-center">

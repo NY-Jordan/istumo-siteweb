@@ -39,10 +39,12 @@ export const liens = [
 ];
 
 // Témoignages (bandeau à faire glisser, en bas de la page).
-// Les avis marqués `exemple: true` sont FICTIFS : ils s'affichent seulement
-// en local (npm run dev) et sont masqués automatiquement sur le site en ligne.
-// Pour un vrai avis : copiez une ligne, mettez le vrai texte, le vrai prénom,
-// et supprimez `exemple: true`.
+// Les avis marqués `exemple: true` sont FICTIFS.
+// Phase « aperçu entre amis » : ils s'affichent aussi en ligne, et la page est
+// masquée de Google. Avant de partager la page au public, passez cette valeur
+// à false : les avis fictifs disparaissent et Google peut référencer la page.
+export const apercuAmis = true;
+
 export const temoignages: { texte: string; nom: string; activite: string; exemple?: boolean }[] = [
   {
     texte: "J’ai vendu mon premier site à un restaurant de mon quartier, deux semaines après avoir commencé le guide.",
