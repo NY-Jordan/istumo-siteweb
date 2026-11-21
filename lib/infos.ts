@@ -3,8 +3,8 @@
  * Tout ce qui est marqué [À COMPLÉTER] doit être remplacé par vous.
  */
 
-// Adresse définitive du site (sert à l’aperçu WhatsApp). [À COMPLÉTER]
-export const siteUrl = "http://localhost:3000";
+// Adresse du site en ligne (sert à l’aperçu WhatsApp).
+export const siteUrl = "https://istumo-siteweb.vercel.app";
 
 export const auteur = {
   nom: "itsumo",
