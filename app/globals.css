@@ -15,6 +15,9 @@
   --or-texte: #8a6634; /* doré pour du texte sur fond clair (4,6:1) */
   --or-clair: #c9a66b; /* doré pour du texte sur fond sombre (5,7:1) */
   --creme-doux: #ddd1c1; /* texte secondaire sur fond sombre */
+  --nuit: #0b0d14; /* fond du guide gratuit (identité « AI-friendly ») */
+  --bleu: #2f5bff; /* accent du guide gratuit */
+  --bleu-clair: #9db2ff; /* bleu pour du texte sur fond nuit */
 }
 
 @theme inline {
@@ -28,21 +31,23 @@
   --color-or-texte: var(--or-texte);
   --color-or-clair: var(--or-clair);
   --color-creme-doux: var(--creme-doux);
+  --color-nuit: var(--nuit);
+  --color-bleu: var(--bleu);
+  --color-bleu-clair: var(--bleu-clair);
   --font-serif: var(--font-cormorant);
   --font-sans: var(--font-dm-sans);
   --font-mono: var(--font-jetbrains);
 }
 
-/* Une seule page, sans défilement. */
-html,
-body {
-  height: 100%;
-  overflow: hidden;
-  overscroll-behavior: none;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
+  /* Léger dégradé doré en haut de page. */
+  background-image: radial-gradient(120% 50% at 50% 0%, rgb(201 166 107 / 0.18), transparent 70%);
+  background-repeat: no-repeat;
   color: var(--foreground);
   font-family: var(--font-dm-sans), system-ui, sans-serif;
 }
@@ -51,4 +56,63 @@ body {
 :focus-visible {
   outline: 2px solid var(--or-texte);
   outline-offset: 3px;
+}
+
+/* ---------- Animations ---------- */
+
+/* Apparition en douceur, élément par élément (--d = délai). */
+@keyframes monter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.apparait {
+  animation: monter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Reflet lumineux qui traverse le badge GRATUIT et le bouton principal. */
+@keyframes reflet {
+  0%, 60% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+.reflet { overflow: hidden; isolation: isolate; }
+.reflet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  animation: reflet 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Halo qui « respire » derrière la carte gratuite. */
+@keyframes halo {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.04); }
+}
+.halo { animation: halo 4s ease-in-out infinite; }
+
+/* Petit rebond du badge GRATUIT. */
+@keyframes rebond {
+  0%, 100% { transform: rotate(-6deg) scale(1); }
+  50% { transform: rotate(-3deg) scale(1.07); }
+}
+.rebond { animation: rebond 2.4s ease-in-out infinite; }
+
+/* Témoignages qui défilent tout seuls (pause au survol / au doigt). */
+@keyframes defile {
+  to { transform: translateX(calc(-50% - 6px)); }
+}
+.defile { animation: defile 38s linear infinite; }
+.defile:hover,
+.defile:active,
+.defile:focus-within { animation-play-state: paused; }
+
+/* Flèche des listes dépliables. */
+details[open] .chevron { transform: rotate(180deg); }
+details summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .apparait, .reflet::after, .halo, .rebond, .defile { animation: none; }
 }

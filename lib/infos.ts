@@ -22,11 +22,44 @@ function avecUtm(url: string) {
   return u.toString();
 }
 
-// Le produit, mis en avant en grand.
+// Accroche principale, en haut de la page.
+export const accroche = {
+  surtitre: "Guides pratiques · Édition 2026",
+  titre: "L’IA, enfin simple.",
+  titreAccent: "Commencez gratuitement.",
+};
+
+// 1) Le produit GRATUIT, mis en avant en premier.
+export const produitGratuit = {
+  titre: "Devenir AI-friendly",
+  sousTitre: "L’IA au quotidien, expliquée simplement, même si vous partez de zéro.",
+  points: ["53 pages", "Méthode CADRE", "40 prompts", "Défi 30 jours"],
+  // Ce que contient le guide (liste dépliable).
+  contenu: [
+    "La méthode CADRE pour bien parler à l’IA",
+    "Écrire messages et lettres en quelques secondes",
+    "Organiser sa semaine et son budget",
+    "Apprendre n’importe quoi avec l’IA",
+    "Résoudre un problème du quotidien à partir d’une photo",
+    "Aider les enfants à faire leurs devoirs",
+    "Gagner du temps au travail",
+    "Vérifier les réponses et protéger ses données",
+  ],
+  bonus: "Bonus : 40 prompts, fiche mémo pour téléphone, comparatif Claude / ChatGPT / Gemini",
+  bouton: "Télécharger gratuitement",
+  lien: avecUtm("https://ghgzolkz.mychariow.shop/prd_2jfdyzb5"),
+  image: "/images/couverture-gratuit.png",
+  imageAlt: "Couverture du guide gratuit « Devenir AI-friendly »",
+};
+
+// 2) Le produit PAYANT, en dessous.
 export const produit = {
   titre: "Créer son site web avec l’IA",
-  sousTitre: "Le guide pas à pas, sans savoir coder",
-  prix: "8 700 FCFA",
+  sousTitre: "De l’idée à la mise en ligne, sans savoir coder et sans rien installer.",
+  points: ["103 pages", "15 prompts", "Projet prêt"],
+  prix: "5 500 FCFA",
+  // Ancien prix affiché barré (mettez "" pour le masquer).
+  ancienPrix: "8 700 FCFA",
   bouton: "Obtenir le guide",
   lien: avecUtm("https://ghgzolkz.mychariow.shop/prd_6eiixtwc"),
   image: "/images/couverture.png",
@@ -82,7 +115,7 @@ export const temoignages: { texte: string; nom: string; activite: string; exempl
 export const email = "nyjordan237@gmail.com";
 
 export const seo = {
-  title: "itsumo · Développeur",
-  description: "Développeur, +4 ans d’expérience. Mon guide : Créer son site web avec l’IA.",
+  title: "itsumo · L’IA, enfin simple : guide gratuit",
+  description: "Téléchargez gratuitement « Devenir AI-friendly », le guide pour utiliser l’IA au quotidien. Puis créez votre site web avec l’IA, sans savoir coder.",
   image: "/images/vignette.png", // 1080×1080, à déposer dans public/images/
 };
