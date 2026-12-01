@@ -33,10 +33,10 @@ export const metadata: Metadata = {
     description: seo.description,
     type: "website",
     locale: "fr_FR",
-    images: [{ url: seo.image, width: 1080, height: 1080, alt: seo.title }],
+    images: [{ url: seo.image, width: seo.imageLargeur, height: seo.imageHauteur, alt: seo.imageAlt }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: seo.title,
     description: seo.description,
     images: [seo.image],
