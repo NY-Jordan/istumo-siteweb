@@ -115,7 +115,7 @@ export const promo = {
   code: "Y0J5O5XWFKW0",
   reduction: "50 %",
   places: 100,
-  dureeHeures: 6,
+  dureeHeures: 48,
 };
 
 // Les autres boutons, sous le produit (mettez-en 1 ou 2, pas plus).

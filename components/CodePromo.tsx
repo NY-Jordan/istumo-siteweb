@@ -67,8 +67,13 @@ export default function CodePromo({
   const m = Math.floor((reste % 3600_000) / 60_000);
   const s = Math.floor((reste % 60_000) / 1000);
   const deux = (n: number) => String(n).padStart(2, "0");
-  const chrono = `${deux(h)}:${deux(m)}:${deux(s)}`;
-  const chronoLisible = `${h} h ${m} min`;
+  const jours = Math.ceil(reste / 86_400_000);
+  const enJours = reste >= 86_400_000;
+  const uniteJour = jours > 1 ? "jours" : "jour";
+  const chrono = enJours
+    ? `${deux(jours)} ${uniteJour}`
+    : `${deux(h)}:${deux(m)}:${deux(s)}`;
+  const chronoLisible = enJours ? `${jours} ${uniteJour}` : `${h} h ${m} min`;
 
   async function copier() {
     try {
@@ -114,7 +119,7 @@ export default function CodePromo({
           </span>
           {boutonCopier()}
           <p className="text-creme-doux">
-            Expire dans{" "}
+            Le code promo se termine dans{" "}
             <span className="font-mono font-semibold tabular-nums text-background" aria-hidden="true">
               {chrono}
             </span>
@@ -153,7 +158,7 @@ export default function CodePromo({
           </div>
 
           <p className="mt-4 text-[14px] text-muted">
-            Expire dans{" "}
+            Le code promo se termine dans{" "}
             <span className="font-mono text-[17px] font-semibold tabular-nums text-foreground" aria-hidden="true">
               {chrono}
             </span>

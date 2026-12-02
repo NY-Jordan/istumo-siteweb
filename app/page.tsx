@@ -55,8 +55,15 @@ function Prix({ prix, centre = false }: { prix: PrixLocalise; centre?: boolean }
           {prix.texte}
         </span>
       </p>
-      {prix.converti && (
-        <p className="mt-2 text-sm text-muted">Équivalent indicatif · montant final confirmé sur Chariow.</p>
+      {(prix.converti || promo.actif) && (
+        <p className="mt-2 text-sm text-muted">
+          {prix.converti && <>Équivalent indicatif · montant final confirmé sur Chariow. </>}
+          {promo.actif && (
+            <span className="font-semibold text-or-texte">
+              Profitez du code promo <span className="break-all font-mono">{promo.code}</span> : −{promo.reduction}.
+            </span>
+          )}
+        </p>
       )}
     </div>
   );
