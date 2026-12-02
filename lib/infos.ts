@@ -28,7 +28,7 @@ export const vente = {
   titre: "Crée ton premier site vitrine avec l’IA, même si tu n’as jamais codé",
   description:
     "Construis le site d’Élégance Coiffure avec Claude, du premier prompt à la mise en ligne, directement depuis ton navigateur.",
-  bouton: "Acheter le guide · 6 500 FCFA",
+  bouton: "Acheter le guide",
 };
 
 // Lien vers les exemples de sites (Jordan Studio).
@@ -97,9 +97,8 @@ export const produit = {
   titre: "Créer son site web avec l’IA",
   sousTitre: "De l’idée à la mise en ligne, sans savoir coder et sans rien installer.",
   points: ["103 pages", "15 prompts", "Projet prêt"],
-  prix: "6 500 FCFA",
-  // Ancien prix affiché barré (mettez "" pour le masquer).
-  ancienPrix: "13 000 FCFA",
+  // Prix normal en francs CFA (XAF), converti selon le pays du visiteur.
+  prixXaf: 13000,
   bouton: "Obtenir le guide",
   lien: avecUtm("https://ghgzolkz.mychariow.shop/prd_6eiixtwc"),
   image: "/images/couverture.png",
@@ -115,7 +114,6 @@ export const promo = {
   actif: true,
   code: "Y0J5O5XWFKW0",
   reduction: "50 %",
-  prixAvecCode: "6 500 FCFA",
   places: 100,
   dureeHeures: 6,
 };
@@ -171,7 +169,7 @@ export const email = "nyjordan237@gmail.com";
 export const seo = {
   title: "Créer son site web avec l’IA · Guide pratique itsumo",
   description:
-    "Crée ton premier site vitrine avec l’IA, même si tu n’as jamais codé : 103 pages, 15 prompts et un projet Next.js prêt à ouvrir dans ton navigateur. 6 500 FCFA.",
+    "Crée ton premier site vitrine avec l’IA, même si tu n’as jamais codé : 103 pages, 15 prompts et un projet Next.js prêt à ouvrir dans ton navigateur.",
   // Image de partage existante (couverture du guide).
   image: "/images/couverture.png",
   imageLargeur: 760,

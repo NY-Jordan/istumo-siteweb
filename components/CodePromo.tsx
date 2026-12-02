@@ -12,17 +12,13 @@ import { useEffect, useRef, useState } from "react";
 export default function CodePromo({
   code,
   reduction,
-  prixAvecCode,
   places,
   dureeHeures,
-  lienAchat,
 }: {
   code: string;
   reduction: string;
-  prixAvecCode: string;
   places: number;
   dureeHeures: number;
-  lienAchat: string;
 }) {
   const [fin, setFin] = useState<number | null>(null);
   const [maintenant, setMaintenant] = useState(() => Date.now());
@@ -90,13 +86,11 @@ export default function CodePromo({
     setTimeout(() => setCopie(false), 2000);
   }
 
-  const boutonCopier = (clair = false) => (
+  const boutonCopier = () => (
     <button
       type="button"
       onClick={copier}
-      className={`min-h-9 shrink-0 rounded-full px-3.5 text-[13px] font-bold transition-colors motion-reduce:transition-none ${
-        clair ? "bg-sombre text-background hover:bg-foreground" : "bg-or-clair text-sombre hover:bg-background"
-      }`}
+      className="min-h-9 shrink-0 rounded-full bg-or-clair px-3.5 text-[13px] font-bold text-sombre transition-colors hover:bg-background motion-reduce:transition-none"
     >
       {copie ? "Copié ✓" : "Copier"}
     </button>
@@ -151,13 +145,11 @@ export default function CodePromo({
             Voici ton code promo : <span className="text-or-texte">−{reduction}</span>
           </h2>
           <p className="mt-2 text-[15px] leading-snug text-muted">
-            Réservé aux <strong className="text-foreground">{places} premières personnes</strong>. Le guide passe à{" "}
-            <strong className="text-foreground">{prixAvecCode}</strong>.
+            Réservé aux <strong className="text-foreground">{places} premières personnes</strong>.
           </p>
 
-          <div className="mt-5 flex items-center justify-between gap-2 rounded-2xl border-2 border-dashed border-or bg-surface py-2 pl-4 pr-2">
-            <span className="font-mono text-lg font-semibold tracking-wider">{code}</span>
-            {boutonCopier(true)}
+          <div className="mt-5 rounded-2xl border-2 border-dashed border-or bg-surface px-4 py-4">
+            <span className="select-all font-mono text-lg font-semibold tracking-wider">{code}</span>
           </div>
 
           <p className="mt-4 text-[14px] text-muted">
@@ -168,18 +160,7 @@ export default function CodePromo({
             <span className="sr-only">{chronoLisible}</span>
           </p>
 
-          <a
-            href={lienAchat}
-            target="_blank"
-            rel="noopener"
-            onClick={copier}
-            className="mt-5 flex min-h-13 items-center justify-center gap-2 rounded-full bg-sombre px-6 font-semibold text-background ring-1 ring-or transition-transform hover:scale-[1.02] active:scale-[0.98] motion-reduce:transition-none"
-          >
-            Copier le code et acheter
-            <span aria-hidden="true">→</span>
-            <span className="sr-only">(ouvre Chariow dans un nouvel onglet)</span>
-          </a>
-          <p className="mt-2 text-[12px] text-muted">Colle le code au moment du paiement sur Chariow.</p>
+          <p className="mt-4 text-sm text-muted">Saisis ce code au moment du paiement sur Chariow.</p>
         </div>
       </dialog>
     </>

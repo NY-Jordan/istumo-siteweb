@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
+import { headers } from "next/headers";
+import { localiserPrix, type PrixLocalise } from "@/lib/prix";
 import BoutonFlottant from "@/components/BoutonFlottant";
 import ChoixProjet from "@/components/ChoixProjet";
 import CodePromo from "@/components/CodePromo";
@@ -26,7 +28,7 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 const nouvelOnglet = { target: "_blank", rel: "noopener" } as const;
 
 /** Bouton d'achat principal (réutilisé en haut et en bas de page). */
-function BoutonAchat({ id }: { id?: string }) {
+function BoutonAchat({ id, prix }: { id?: string; prix: string }) {
   return (
     <a
       id={id}
@@ -34,7 +36,7 @@ function BoutonAchat({ id }: { id?: string }) {
       {...nouvelOnglet}
       className="reflet group relative flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-sombre px-6 text-[17px] font-semibold text-background shadow-[0_14px_30px_-14px_rgb(62_44_34/0.8)] ring-1 ring-or transition-transform hover:scale-[1.02] active:scale-[0.98] motion-reduce:transition-none"
     >
-      {vente.bouton}
+      {vente.bouton} · {prix}
       <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">
         →
       </span>
@@ -44,24 +46,26 @@ function BoutonAchat({ id }: { id?: string }) {
 }
 
 /** Prix affiché au-dessus des boutons d'achat. */
-function Prix({ centre = false }: { centre?: boolean }) {
+function Prix({ prix, centre = false }: { prix: PrixLocalise; centre?: boolean }) {
   return (
-    <p className={`flex items-baseline gap-3 ${centre ? "justify-center" : ""}`}>
-      <span className="font-serif text-[2.6rem] font-semibold leading-none lining-nums text-foreground">
-        <span className="sr-only">Prix : </span>
-        {produit.prix}
-      </span>
-      {produit.ancienPrix && (
-        <span className="font-mono text-sm text-muted line-through">
-          <span className="sr-only">au lieu de </span>
-          {produit.ancienPrix}
+    <div className={centre ? "text-center" : ""}>
+      <p>
+        <span className="font-serif text-[2.6rem] font-semibold leading-none lining-nums text-foreground">
+          <span className="sr-only">Prix : </span>
+          {prix.texte}
         </span>
+      </p>
+      {prix.converti && (
+        <p className="mt-2 text-sm text-muted">Équivalent indicatif · montant final confirmé sur Chariow.</p>
       )}
-    </p>
+    </div>
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const pays = (await headers()).get("x-vercel-ip-country");
+  const prix = await localiserPrix(produit.prixXaf, pays);
+  const texteAchat = `${vente.bouton} · ${prix.texte}`;
   // Vrai si la photo a été déposée dans public/images/
   const photoExiste = fs.existsSync(path.join(process.cwd(), "public", auteur.photo));
   // Les avis fictifs (exemple: true) ne s'affichent que pendant l'aperçu entre amis.
@@ -73,10 +77,8 @@ export default function Home() {
       <CodePromo
         code={promo.code}
         reduction={promo.reduction}
-        prixAvecCode={promo.prixAvecCode}
         places={promo.places}
         dureeHeures={promo.dureeHeures}
-        lienAchat={produit.lien}
       />
     )}
     <main className="mx-auto w-full max-w-[440px] px-5 pb-32 pt-6 md:max-w-[680px] lg:max-w-[1040px] lg:pt-12">
@@ -96,15 +98,15 @@ export default function Home() {
           <p className="mt-3 text-[16px] leading-relaxed text-muted lg:text-lg">{vente.description}</p>
 
           <div className="mt-6">
-            <Prix />
+            <Prix prix={prix} />
             <div className="mt-3 lg:max-w-[420px]">
-              <BoutonAchat id="achat-principal" />
+              <BoutonAchat id="achat-principal" prix={prix.texte} />
             </div>
             <p className="mt-2 text-[12px] text-muted">
               {promo.actif && (
                 <>
                   <span className="font-semibold text-or-texte">
-                    {promo.prixAvecCode} avec le code {promo.code}
+                    −{promo.reduction} avec le code {promo.code}
                   </span>{" "}
                   ·{" "}
                 </>
@@ -170,7 +172,7 @@ export default function Home() {
             question={projection.question}
             options={projection.options}
             lienAchat={produit.lien}
-            texteAchat={vente.bouton}
+            texteAchat={texteAchat}
           />
         </section>
 
@@ -238,10 +240,10 @@ export default function Home() {
             Prêt à publier ton premier site ?
           </h2>
           <div className="mt-3">
-            <Prix centre />
+            <Prix prix={prix} centre />
           </div>
           <div className="mt-3">
-            <BoutonAchat />
+            <BoutonAchat prix={prix.texte} />
           </div>
           <p className="mt-2 text-[12px] text-muted">
             {produit.points.join(" · ")} · paiement sur Chariow
@@ -309,7 +311,7 @@ export default function Home() {
             </a>
 
             <div className="px-5 pb-5 pt-4">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-bleu-clair">Guide offert · 0 FCFA</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-bleu-clair">Guide offert · Gratuit</p>
               <h2 id="titre-gratuit" className="mt-1 text-2xl font-extrabold leading-tight tracking-tight">
                 {produitGratuit.titre}
               </h2>
@@ -386,7 +388,7 @@ export default function Home() {
         masquerSi="achat-final"
         lien={produit.lien}
         texte="Acheter le guide"
-        prix={produit.prix}
+        prix={prix.texte}
       />
     </main>
     </>
