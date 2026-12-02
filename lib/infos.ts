@@ -99,11 +99,25 @@ export const produit = {
   points: ["103 pages", "15 prompts", "Projet prêt"],
   prix: "6 500 FCFA",
   // Ancien prix affiché barré (mettez "" pour le masquer).
-  ancienPrix: "15 000 FCFA",
+  ancienPrix: "13 000 FCFA",
   bouton: "Obtenir le guide",
   lien: avecUtm("https://ghgzolkz.mychariow.shop/prd_6eiixtwc"),
   image: "/images/couverture.png",
   imageAlt: "Couverture du guide « Créer son site web avec l’IA »",
+};
+
+// Code promo de lancement, affiché à l’arrivée puis en bandeau en haut de page.
+// Le compte à rebours dure `dureeHeures` à partir de la première visite de chaque
+// personne (mémorisé dans son navigateur). Pour que la limite soit réelle, réglez
+// aussi le code sur Chariow : 100 utilisations maximum (et une date de fin).
+// Mettez `actif: false` pour retirer l’offre de la page.
+export const promo = {
+  actif: true,
+  code: "Y0J5O5XWFKW0",
+  reduction: "50 %",
+  prixAvecCode: "6 500 FCFA",
+  places: 100,
+  dureeHeures: 6,
 };
 
 // Les autres boutons, sous le produit (mettez-en 1 ou 2, pas plus).

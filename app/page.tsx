@@ -3,6 +3,7 @@ import path from "node:path";
 import Image from "next/image";
 import BoutonFlottant from "@/components/BoutonFlottant";
 import ChoixProjet from "@/components/ChoixProjet";
+import CodePromo from "@/components/CodePromo";
 import {
   apercuAmis,
   auteur,
@@ -14,6 +15,7 @@ import {
   produit,
   produitGratuit,
   projection,
+  promo,
   temoignages,
   vente,
 } from "@/lib/infos";
@@ -66,6 +68,17 @@ export default function Home() {
   const avis = temoignages.filter((t) => !t.exemple || apercuAmis);
 
   return (
+    <>
+    {promo.actif && (
+      <CodePromo
+        code={promo.code}
+        reduction={promo.reduction}
+        prixAvecCode={promo.prixAvecCode}
+        places={promo.places}
+        dureeHeures={promo.dureeHeures}
+        lienAchat={produit.lien}
+      />
+    )}
     <main className="mx-auto w-full max-w-[440px] px-5 pb-32 pt-6 md:max-w-[680px] lg:max-w-[1040px] lg:pt-12">
       {/* ---------- 1) Premier écran : promesse + achat, puis couverture ---------- */}
       <section
@@ -87,7 +100,17 @@ export default function Home() {
             <div className="mt-3 lg:max-w-[420px]">
               <BoutonAchat id="achat-principal" />
             </div>
-            <p className="mt-2 text-[12px] text-muted">Paiement sur Chariow · guide numérique</p>
+            <p className="mt-2 text-[12px] text-muted">
+              {promo.actif && (
+                <>
+                  <span className="font-semibold text-or-texte">
+                    {promo.prixAvecCode} avec le code {promo.code}
+                  </span>{" "}
+                  ·{" "}
+                </>
+              )}
+              Paiement sur Chariow · guide numérique
+            </p>
           </div>
 
           <a
@@ -366,5 +389,6 @@ export default function Home() {
         prix={produit.prix}
       />
     </main>
+    </>
   );
 }
